@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5b6cf0"/>
+      <stop offset="1" stop-color="#2f3aa8"/>
+    </linearGradient>
+    <linearGradient id="leaf" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#3fcf8e"/>
+      <stop offset="1" stop-color="#a6f0c6"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#tile)"/>
+  <g fill="none" stroke="#ffffff" stroke-opacity="0.92" stroke-width="9" stroke-linecap="round">
+    <circle cx="118" cy="132" r="68"/>
+    <ellipse cx="118" cy="132" rx="30" ry="68"/>
+    <path d="M52 112 H184"/>
+    <path d="M52 152 H184"/>
+  </g>
+  <path d="M152 108 C152 66 186 44 226 46 C228 88 204 118 160 116 Z" fill="url(#leaf)" stroke="#ffffff" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M160 112 C176 90 194 74 214 60" fill="none" stroke="#1f7a52" stroke-width="5" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=LiteWeb
+GenericName=Web Browser
+Comment=A light web browser with ad blocking and a lite mode
+Exec=liteweb
+Icon=LiteWeb
+Categories=Network;WebBrowser;
+Keywords=web;browser;internet;
+StartupWMClass=LiteWeb
+Terminal=false

@@ -1,0 +1,58 @@
+/* Lite mode: replaces a page's own styles with plain, readable text.
+   Light by default, dark when the desktop is dark. */
+html {
+    background: #ffffff;
+    color: #1d1d1f;
+    font: 17px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+    color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+    html { background: #1a1b1f; color: #e6e6ea; }
+    a { color: #8fb1ff !important; }
+    a:visited { color: #c3a6ff !important; }
+}
+body {
+    max-width: 52rem;
+    margin: 0 auto !important;
+    padding: 1rem 1.25rem 4rem;
+}
+a { color: #1a55d0; }
+a:visited { color: #6b3fbf; }
+h1, h2, h3, h4 { line-height: 1.25; margin: 1.4em 0 .5em; }
+p, li { max-width: 46rem; }
+
+/* Icons drawn as SVG stay small instead of filling the screen. */
+svg { width: 1.2em !important; height: 1.2em !important; vertical-align: middle; }
+
+pre, code, kbd, samp {
+    font-family: ui-monospace, "JetBrains Mono", "Fira Code", monospace;
+    font-size: .92em;
+}
+pre {
+    white-space: pre-wrap;
+    padding: .75em 1em;
+    border-radius: 8px;
+    background: rgba(127, 127, 127, .14);
+    overflow-x: auto;
+}
+code { background: rgba(127, 127, 127, .14); padding: .1em .3em; border-radius: 4px; }
+pre code { background: none; padding: 0; }
+
+blockquote { margin: 1em 0; padding-left: 1em; border-left: 3px solid rgba(127, 127, 127, .45); }
+table { border-collapse: collapse; margin: 1em 0; }
+td, th { border: 1px solid rgba(127, 127, 127, .4); padding: .3em .6em; text-align: left; }
+hr { border: 0; border-top: 1px solid rgba(127, 127, 127, .35); }
+
+/* Forms stay usable: chat boxes, search fields, buttons. */
+input, textarea, select, button {
+    font: inherit;
+    color: inherit;
+    background: rgba(127, 127, 127, .10);
+    border: 1px solid rgba(127, 127, 127, .55);
+    border-radius: 6px;
+    padding: .35em .6em;
+    margin: .15em 0;
+}
+button { cursor: pointer; }
+textarea { width: 100%; min-height: 4em; box-sizing: border-box; }
+[hidden], template, [aria-hidden="true"] svg { display: none; }

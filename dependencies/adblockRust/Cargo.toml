@@ -1,0 +1,19 @@
+[package]
+name = "adblock_rust"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+# A thin C interface over brave/adblock-rust, linked into backend/common/adblock as a static library.
+[lib]
+crate-type = ["staticlib"]
+path = "src/lib.rs"
+
+[dependencies]
+# Without "single-thread" the engine can be built on a worker thread and then used on the UI thread.
+adblock = { version = "0.13", default-features = false, features = ["embedded-domain-resolver", "full-regex-handling"] }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
