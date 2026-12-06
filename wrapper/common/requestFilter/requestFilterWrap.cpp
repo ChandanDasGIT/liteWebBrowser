@@ -1,6 +1,7 @@
 #include "requestFilterWrap.h"
 
 #include "appSettingsWrap.h"
+#include "common/profile/browserprofile.h"
 #include "common/persistence/textfile.h"
 #include "topBar/appSettings/adblocksettings.h"
 #include "topBar/shieldbutton.h"
@@ -102,6 +103,11 @@ void RequestFilterWrap::interceptRequest(QWebEngineUrlRequestInfo& info)
     const std::string url = info.requestUrl().toString(QUrl::FullyEncoded).toStdString();
     const std::string firstParty = info.firstPartyUrl().toString(QUrl::FullyEncoded).toStdString();
     const ResourceType type = toResourceType(info.resourceType());
+
+    const std::string host = info.requestUrl().host().toStdString();
+    const std::string_view userAgent = BrowserProfile::userAgentForHost(host);
+    if (!userAgent.empty())
+        info.setHttpHeader("User-Agent", QByteArray(userAgent.data(), qsizetype(userAgent.size())));
 
     // A new page on a site starts its count again.
     if (type == ResourceType::MainFrame) {
