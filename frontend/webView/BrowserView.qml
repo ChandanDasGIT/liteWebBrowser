@@ -20,6 +20,7 @@ WebEngineView {
     required property bool tabPasswordsPage
     required property bool tabScriptsPage
     required property TabBarWrap tabs
+    required property WebEngineProfile webProfile
 
     signal fullScreenToggled(bool on)
 
@@ -46,10 +47,13 @@ WebEngineView {
         })
     }
 
-    BrowserViewWrap { id: logic }
+    BrowserViewWrap {
+        id: logic
+        privateWindow: page.tabs.privateWindow
+    }
 
     visible: tabActive
-    profile: BrowserProfileWrap.profile
+    profile: webProfile
     audioMuted: tabMuted
 
     settings.autoLoadImages: logic.autoLoadImages
@@ -92,7 +96,7 @@ WebEngineView {
 
     onNewWindowRequested: (request) => {
         if (logic.opensPopup(request.destination)) {
-            const popup = popupWindow.createObject(null, { tabs: page.tabs })
+            const popup = popupWindow.createObject(null, { tabs: page.tabs, webProfile: page.profile })
             popup.place(request.requestedGeometry)
             request.openIn(popup.view)
         } else {

@@ -28,14 +28,24 @@ bool AdblockEngine::available() noexcept
 #endif
 }
 
-std::shared_ptr<const AdblockEngine> AdblockEngine::build(const std::string& rules)
+std::shared_ptr<const AdblockEngine> AdblockEngine::build(const std::vector<List>& lists, const std::string& resources)
 {
 #ifdef BROWSER_HAS_ADBLOCK
-    AdblockRustEngine* engine = adblock_engine_new(rules.data(), rules.size());
+    constexpr unsigned char kTrustedBit = 1;     // the bit convert.mjs gives the trusted scriptlets
+    std::vector<const char*> texts;
+    std::vector<size_t> lengths;
+    std::vector<unsigned char> permissions;
+    for (const List& list : lists) {
+        texts.push_back(list.text.data());
+        lengths.push_back(list.text.size());
+        permissions.push_back(list.trusted ? kTrustedBit : 0);
+    }
+    AdblockRustEngine* engine = adblock_engine_new_lists(texts.data(), lengths.data(), permissions.data(), lists.size(),
+                                                         resources.empty() ? nullptr : resources.data(), resources.size());
     if (engine == nullptr) return nullptr;
     return std::shared_ptr<const AdblockEngine>(new AdblockEngine(engine));
 #else
-    (void)rules;
+    (void)lists; (void)resources;
     return nullptr;
 #endif
 }
@@ -79,6 +89,17 @@ std::string AdblockEngine::genericCss(std::string_view pageUrl, std::string_view
     return adopt(adblock_generic_css(m_engine, urlText.c_str(), classText.c_str(), idText.c_str()));
 #else
     (void)pageUrl; (void)classes; (void)ids;
+    return {};
+#endif
+}
+
+std::string AdblockEngine::scriptletScript(std::string_view pageUrl) const
+{
+#ifdef BROWSER_HAS_ADBLOCK
+    const std::string urlText(pageUrl);
+    return adopt(adblock_scriptlet_script(m_engine, urlText.c_str()));
+#else
+    (void)pageUrl;
     return {};
 #endif
 }

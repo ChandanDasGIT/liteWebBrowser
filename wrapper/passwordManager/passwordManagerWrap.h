@@ -6,9 +6,9 @@
 #include <QtQml/qqmlregistration.h>
 #include <vector>
 
-// The passwords tab: saved logins by site (search, show, copy, edit, delete) and the sites
-// passwords are never saved for. Showing or copying a password asks for the app lock password
-// first while the lock is on.
+// The passwords tab: saved logins by site (search, show, copy, edit, delete, import / export of
+// passwords CSV files) and the sites passwords are never saved for. Showing, copying or exporting
+// passwords asks for the app lock password first while the lock is on.
 class PasswordManagerWrap : public QAbstractListModel {
     Q_OBJECT
     QML_ELEMENT
@@ -46,6 +46,9 @@ public:
     Q_INVOKABLE bool edit(int login, const QString& username, const QString& password);
     Q_INVOKABLE void remove(int login);
     Q_INVOKABLE void removeNever(const QString& site);
+    // Import / export. The message says how it went, for the toast.
+    Q_INVOKABLE QString importFile(const QString& localPath);
+    Q_INVOKABLE QString exportFile(const QString& localPath);
     // Checks the app lock password off the UI thread; the answer comes as lockChecked.
     Q_INVOKABLE void checkLockPassword(const QString& password);
 

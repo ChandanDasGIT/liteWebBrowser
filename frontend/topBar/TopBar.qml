@@ -33,6 +33,23 @@ Rectangle {
         anchors.rightMargin: 8
         spacing: 4
 
+        Rectangle {
+            visible: bar.tabs.privateWindow
+            Layout.leftMargin: 2
+            implicitWidth: privateLabel.implicitWidth + 16
+            implicitHeight: privateLabel.implicitHeight + 8
+            radius: height / 2
+            color: Theme.accentSoft
+            Text {
+                id: privateLabel
+                anchors.centerIn: parent
+                text: qsTr("Private")
+                color: Theme.accent
+                font.pixelSize: Theme.smallSize + 1
+                font.bold: true
+            }
+        }
+
         NavigationButtons {
             view: bar.view
         }

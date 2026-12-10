@@ -32,9 +32,4 @@ public:
     // Import / export. The message says how it went, for the toast.
     Q_INVOKABLE QString importFile(const QString& localPath);
     Q_INVOKABLE QString exportFile(const QString& localPath);
-    // The file picker's helpers.
-    Q_INVOKABLE QString localPath(const QUrl& url) const;
-    Q_INVOKABLE QUrl fileUrl(const QString& localPath) const;
-    Q_INVOKABLE QString homeFolder() const;
-    Q_INVOKABLE bool fileExists(const QString& localPath) const;
 };

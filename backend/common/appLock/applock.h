@@ -24,4 +24,9 @@ bool verify(std::string_view password, const Record& record);
 // A record with a salt, a hash and a sane number of rounds.
 bool isSet(const Record& record);
 
+// The lock is asked once per run: once a window opened unlocked, or the password was right, later
+// windows start unlocked (also when the lock was turned on in between).
+bool startsLocked(bool lockOn);
+void markUnlocked();
+
 } // namespace applock

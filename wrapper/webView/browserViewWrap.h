@@ -18,6 +18,8 @@ class BrowserViewWrap : public QObject {
     Q_PROPERTY(QString offeredSite READ offeredSite NOTIFY passwordOfferChanged)
     Q_PROPERTY(QString offeredUsername READ offeredUsername NOTIFY passwordOfferChanged)
     Q_PROPERTY(bool offeredUpdate READ offeredUpdate NOTIFY passwordOfferChanged)
+    // In a private window: no history, no offers to save passwords.
+    Q_PROPERTY(bool privateWindow MEMBER m_privateWindow NOTIFY privateWindowChanged)
 
 public:
     explicit BrowserViewWrap(QObject* parent = nullptr);
@@ -56,6 +58,7 @@ public:
 
 signals:
     void passwordOfferChanged();
+    void privateWindowChanged();
     void liteChanged();
 
 private:
@@ -67,4 +70,5 @@ private:
     };
     void setOffer(Offer offer);
     Offer m_offer;
+    bool m_privateWindow = false;
 };

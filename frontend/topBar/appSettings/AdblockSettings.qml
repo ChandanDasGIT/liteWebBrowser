@@ -75,6 +75,15 @@ ColumnLayout {
 
     Text {
         Layout.fillWidth: true
+        visible: logic.available
+        text: logic.scriptletStatus
+        color: Theme.textMuted
+        font.pixelSize: Theme.smallSize + 1
+        wrapMode: Text.WordWrap
+    }
+
+    Text {
+        Layout.fillWidth: true
         text: qsTr("Lists refresh by themselves every four days. Blocking applies to pages loaded after a change.")
         color: Theme.textMuted
         font.pixelSize: Theme.smallSize + 1

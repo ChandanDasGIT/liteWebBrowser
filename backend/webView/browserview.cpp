@@ -38,3 +38,14 @@ std::string BrowserView::collectClassesAndIdsScript()
 })();
 )JS";
 }
+
+bool BrowserView::recordVisit(HistoryStore& history, std::string_view url, std::string_view title, long long now,
+                              bool privateWindow)
+{
+    return !privateWindow && history.add(url, title, now);
+}
+
+bool BrowserView::recordTitle(HistoryStore& history, std::string_view url, std::string_view title, bool privateWindow)
+{
+    return !privateWindow && history.setTitle(url, title);
+}

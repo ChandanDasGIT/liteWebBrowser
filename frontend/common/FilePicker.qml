@@ -4,11 +4,16 @@ import QtQuick.Controls
 import QtQuick.Layouts
 import Qt.labs.folderlistmodel
 
-// Picks the bookmarks file to import, or where to export: folders and .html files, a path field,
-// a file name field. Double-click opens a folder or picks a file.
+// Picks the file to import, or where to export: folders and the files nameFilters lets through, a
+// path field, a file name field. Double-click opens a folder or picks a file.
 Popup {
     id: picker
-    required property BookmarkManagerWrap logic
+    required property string importTitle
+    required property string exportTitle
+    required property string importHint
+    required property string defaultName
+    required property list<string> nameFilters
+    readonly property FilePickerWrap logic: FilePickerWrap {}
     property bool saveMode: false
     property url folder: logic.fileUrl(logic.homeFolder())
     // Export asks before replacing a file: the first Save on an existing name only warns.
@@ -18,7 +23,7 @@ Popup {
 
     function openPicker(save) {
         saveMode = save
-        nameField.text = save ? "bookmarks.html" : ""
+        nameField.text = save ? defaultName : ""
         replacePath = ""
         open()
         list.positionViewAtBeginning()
@@ -72,7 +77,7 @@ Popup {
         spacing: 10
 
         Text {
-            text: picker.saveMode ? qsTr("Export bookmarks") : qsTr("Import bookmarks")
+            text: picker.saveMode ? picker.exportTitle : picker.importTitle
             color: Theme.text
             font.pixelSize: Theme.titleSize
             font.bold: true
@@ -80,7 +85,7 @@ Popup {
         Text {
             Layout.fillWidth: true
             visible: !picker.saveMode
-            text: qsTr("Pick a bookmarks .html file exported from another browser.")
+            text: picker.importHint
             color: Theme.textMuted
             font.pixelSize: Theme.smallSize + 1
             wrapMode: Text.WordWrap
@@ -127,7 +132,7 @@ Popup {
                     showDirsFirst: true
                     showDotAndDotDot: false
                     showHidden: hidden.checked
-                    nameFilters: ["*.html", "*.htm"]
+                    nameFilters: picker.nameFilters
                 }
 
                 delegate: Rectangle {

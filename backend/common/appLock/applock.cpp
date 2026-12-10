@@ -2,6 +2,7 @@
 
 #include "pbkdf2.h"
 
+#include <atomic>
 #include <random>
 
 namespace {
@@ -68,6 +69,22 @@ bool isSet(const Record& record)
     std::string bytes;
     return record.iterations >= 1000 && record.iterations <= 10000000 && fromHex(record.salt, bytes) && !bytes.empty()
         && fromHex(record.hash, bytes) && bytes.size() == kHashBytes;
+}
+
+namespace {
+std::atomic<bool> g_unlocked{false};
+}
+
+bool startsLocked(bool lockOn)
+{
+    const bool locked = lockOn && !g_unlocked.load();
+    if (!locked) g_unlocked.store(true);
+    return locked;
+}
+
+void markUnlocked()
+{
+    g_unlocked.store(true);
 }
 
 } // namespace applock

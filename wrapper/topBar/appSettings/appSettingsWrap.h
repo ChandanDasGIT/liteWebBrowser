@@ -151,6 +151,8 @@ public:
     void setShieldsDisabledHosts(std::vector<std::string> hosts);
     void setFilterLists(std::vector<std::string> ids);
     void setFiltersUpdatedAt(long long seconds);
+    void setScriptletsVersion(const std::string& version);
+    void setScriptletsCheckedAt(long long seconds);
     void addBlocked(int count);
 
     // After "Forgot password" deleted settings.json: every setting back to its default, except the

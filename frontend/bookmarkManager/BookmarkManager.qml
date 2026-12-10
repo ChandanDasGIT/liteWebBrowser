@@ -245,7 +245,11 @@ Rectangle {
 
     FilePicker {
         id: picker
-        logic: logic
+        importTitle: qsTr("Import bookmarks")
+        exportTitle: qsTr("Export bookmarks")
+        importHint: qsTr("Pick a bookmarks .html file exported from another browser.")
+        defaultName: "bookmarks.html"
+        nameFilters: ["*.html", "*.htm"]
         onFileConfirmed: (path, save) => NotifierWrap.show(save ? logic.exportFile(path) : logic.importFile(path))
     }
 

@@ -12,6 +12,8 @@ path = "src/lib.rs"
 [dependencies]
 # Without "single-thread" the engine can be built on a worker thread and then used on the UI thread.
 adblock = { version = "0.13", default-features = false, features = ["embedded-domain-resolver", "full-regex-handling"] }
+# Reads the scriptlet resource list (dependencies/ublockScriptlets/resources.json); adblock uses it too.
+serde_json = "1"
 
 [profile.release]
 opt-level = 3

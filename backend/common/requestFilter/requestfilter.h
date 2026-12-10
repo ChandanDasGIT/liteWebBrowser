@@ -35,6 +35,15 @@ public:
     std::string cosmeticCss(std::string_view pageUrl) const;
     std::string genericCss(std::string_view pageUrl, std::string_view classes, std::string_view ids) const;
 
+    // uBlock Origin's scriptlets run only on the sites listed in the .cpp (YouTube's), where
+    // address blocking cannot stop the video ads. One page script per site with Shields up,
+    // to run in the page's own world when each page is created.
+    struct SiteScript {
+        std::string name;
+        std::string source;         // starts with a header whose @match limits it to the site
+    };
+    std::vector<SiteScript> scriptletScripts() const;
+
 private:
     LiteModeToggle::Options m_lite;
     bool m_shieldsEnabled = true;

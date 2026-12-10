@@ -37,6 +37,7 @@ IconButton {
         width: 270
 
         MenuEntry { text: qsTr("New tab"); hint: "Ctrl+T"; onTriggered: button.newTabRequested() }
+        MenuEntry { text: qsTr("New private window"); hint: "Ctrl+Shift+N"; onTriggered: logic.openPrivateWindow() }
         MenuEntry {
             text: qsTr("Reopen closed tab")
             hint: "Ctrl+Shift+T"

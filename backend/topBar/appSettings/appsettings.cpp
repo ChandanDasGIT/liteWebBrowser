@@ -56,6 +56,8 @@ void AppSettings::load(const std::string& path)
             read(json, "shieldsDisabledHosts", loaded.shieldsDisabledHosts);
             read(json, "filterLists", loaded.filterLists);
             read(json, "filtersUpdatedAt", loaded.filtersUpdatedAt);
+            read(json, "scriptletsVersion", loaded.scriptletsVersion);
+            read(json, "scriptletsCheckedAt", loaded.scriptletsCheckedAt);
             read(json, "blockedTotal", loaded.blockedTotal);
             read(json, "mpvProgram", loaded.mpvProgram);
             read(json, "mpvArgs", loaded.mpvArgs);
@@ -97,6 +99,8 @@ bool AppSettings::save(const std::string& path) const
         {"shieldsDisabledHosts", values.shieldsDisabledHosts},
         {"filterLists", values.filterLists},
         {"filtersUpdatedAt", values.filtersUpdatedAt},
+        {"scriptletsVersion", values.scriptletsVersion},
+        {"scriptletsCheckedAt", values.scriptletsCheckedAt},
         {"blockedTotal", values.blockedTotal},
         {"mpvProgram", values.mpvProgram},
         {"mpvArgs", values.mpvArgs},

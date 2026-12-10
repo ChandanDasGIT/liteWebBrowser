@@ -106,6 +106,11 @@ if(BROWSER_BUILD_APP)
     # The stylesheet lite mode puts in place of a page's own (":/lite/lite.css").
     qt_add_resources(liteweb lite_resources PREFIX "/lite" BASE "${CMAKE_CURRENT_LIST_DIR}/resources/lite"
                      FILES resources/lite/lite.css)
+    # uBlock Origin's scriptlet sources, laid out as its src/js/ (":/ublock/resources/scriptlets.js").
+    file(GLOB_RECURSE UBLOCK_FILES RELATIVE "${CMAKE_CURRENT_LIST_DIR}" CONFIGURE_DEPENDS
+         "${CMAKE_CURRENT_LIST_DIR}/dependencies/ublockScriptlets/*.js")
+    qt_add_resources(liteweb ublock_resources PREFIX "/ublock" BASE "${CMAKE_CURRENT_LIST_DIR}/dependencies/ublockScriptlets"
+                     FILES ${UBLOCK_FILES})
     # The GM functions put in front of user scripts that use them (":/userscripts/gmapi.js").
     qt_add_resources(liteweb userscript_resources PREFIX "/userscripts" BASE "${CMAKE_CURRENT_LIST_DIR}/wrapper/common/userScripts"
                      FILES wrapper/common/userScripts/gmapi.js)

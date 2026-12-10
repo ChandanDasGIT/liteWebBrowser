@@ -16,7 +16,7 @@ std::optional<std::string> read(const std::string& path)
     return contents.str();
 }
 
-bool writeAtomic(const std::string& path, const std::string& contents)
+bool writeAtomic(const std::string& path, const std::string& contents, bool ownerOnly)
 {
     std::error_code error;
     const std::filesystem::path target(path);
@@ -26,6 +26,11 @@ bool writeAtomic(const std::string& path, const std::string& contents)
     {
         std::ofstream file(temporary, std::ios::binary | std::ios::trunc);
         if (!file) return false;
+        if (ownerOnly) {
+            std::filesystem::permissions(temporary, std::filesystem::perms::owner_read | std::filesystem::perms::owner_write,
+                                         std::filesystem::perm_options::replace, error);
+            if (error) return false;
+        }
         file << contents;
         if (!file.flush()) return false;
     }

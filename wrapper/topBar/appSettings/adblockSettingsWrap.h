@@ -15,6 +15,7 @@ class AdblockSettingsWrap : public QObject {
     Q_PROPERTY(bool available READ available CONSTANT)
     Q_PROPERTY(bool busy READ busy NOTIFY statusChanged)
     Q_PROPERTY(QString status READ status NOTIFY statusChanged)
+    Q_PROPERTY(QString scriptletStatus READ scriptletStatus NOTIFY scriptletStatusChanged)
 
 public:
     explicit AdblockSettingsWrap(QObject* parent = nullptr);
@@ -23,6 +24,7 @@ public:
     bool available() const;
     bool busy() const;
     QString status() const;
+    QString scriptletStatus() const;
 
     Q_INVOKABLE void setListEnabled(const QString& id, bool enabled);
     Q_INVOKABLE void updateNow();
@@ -30,4 +32,5 @@ public:
 signals:
     void listsChanged();
     void statusChanged();
+    void scriptletStatusChanged();
 };

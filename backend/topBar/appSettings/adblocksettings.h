@@ -12,11 +12,15 @@ public:
         std::string_view name;
         std::string_view url;
         bool enabledByDefault;
+        // uBlock Origin's own lists: their rules may use uBlock's trusted scriptlets.
+        bool trusted;
     };
 
     static const std::vector<FilterList>& catalog();
     static std::vector<std::string> defaultIds();
     static const FilterList* find(std::string_view id);
+    // False for a list that is not in the catalog.
+    static bool isTrusted(std::string_view id);
 
     // Where a list is kept inside the filters folder: "<id>.txt".
     static std::string fileName(std::string_view id);

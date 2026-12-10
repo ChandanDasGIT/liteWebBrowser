@@ -7,6 +7,7 @@
 
 bool SessionStore::save(const std::string& path, const Session& session)
 {
+    if (path.empty()) return false;
     nlohmann::json tabs = nlohmann::json::array();
     for (const auto& tab : session.tabs)
         tabs.push_back({{"url", tab.url}, {"title", tab.title}, {"pinned", tab.pinned}});
@@ -16,6 +17,7 @@ bool SessionStore::save(const std::string& path, const Session& session)
 
 std::optional<SessionStore::Session> SessionStore::load(const std::string& path)
 {
+    if (path.empty()) return std::nullopt;
     const auto text = textfile::read(path);
     if (!text) return std::nullopt;
     const nlohmann::json json = nlohmann::json::parse(*text, nullptr, false);

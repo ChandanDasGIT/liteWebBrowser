@@ -184,6 +184,16 @@ void AppSettingsWrap::setFiltersUpdatedAt(long long seconds)
     update([&](auto& v) { v.filtersUpdatedAt = seconds; });
 }
 
+void AppSettingsWrap::setScriptletsVersion(const std::string& version)
+{
+    update([&](auto& v) { v.scriptletsVersion = version; });
+}
+
+void AppSettingsWrap::setScriptletsCheckedAt(long long seconds)
+{
+    update([&](auto& v) { v.scriptletsCheckedAt = seconds; });
+}
+
 void AppSettingsWrap::addBlocked(int count)
 {
     if (count <= 0) return;

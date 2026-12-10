@@ -59,6 +59,13 @@ std::string capture(std::string_view token)
     return script;
 }
 
+std::string captureFor(bool offerPasswords, bool privateWindow, const std::function<bool()>& keyringAvailable,
+                       std::string_view token)
+{
+    if (!offerPasswords || privateWindow || !keyringAvailable()) return {};
+    return capture(token);
+}
+
 std::string fill(std::string_view username, std::string_view password)
 {
     std::string script = "(function () {\n";

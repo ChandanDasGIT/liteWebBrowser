@@ -5,6 +5,7 @@
 #include <vector>
 
 // The open tabs, saved so the next start can bring them back (session.json in the data folder).
+// An empty path (a private window's) saves and loads nothing.
 class SessionStore {
 public:
     struct SavedTab {

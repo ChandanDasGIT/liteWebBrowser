@@ -65,7 +65,7 @@ void BrowserViewWrap::recordVisit(const QUrl& url, const QString& title)
     // The title is often still the address while the page opens; recordTitle brings the real one.
     const QString name = title == url.toString() ? QString() : title;
     HistoryStoreWrap::instance()->change([&](HistoryStore& s) {
-        return s.add(address, qtconvert::toStd(name), HistoryStoreWrap::now());
+        return BrowserView::recordVisit(s, address, qtconvert::toStd(name), HistoryStoreWrap::now(), m_privateWindow);
     });
 }
 
@@ -73,7 +73,7 @@ void BrowserViewWrap::recordTitle(const QUrl& url, const QString& title)
 {
     if (title == url.toString()) return;
     HistoryStoreWrap::instance()->change([&](HistoryStore& s) {
-        return s.setTitle(qtconvert::toStd(url), qtconvert::toStd(title));
+        return BrowserView::recordTitle(s, qtconvert::toStd(url), qtconvert::toStd(title), m_privateWindow);
     });
 }
 
@@ -94,8 +94,9 @@ const QString& passwordToken()
 
 QString BrowserViewWrap::passwordCaptureScript() const
 {
-    if (!AppSettingsWrap::instance()->offerPasswords() || !PasswordVaultWrap::keyringAvailable()) return {};
-    return QString::fromStdString(passwordscript::capture(passwordToken().toStdString()));
+    return QString::fromStdString(passwordscript::captureFor(AppSettingsWrap::instance()->offerPasswords(),
+                                                             m_privateWindow, &PasswordVaultWrap::keyringAvailable,
+                                                             passwordToken().toStdString()));
 }
 
 QString BrowserViewWrap::passwordFillScript(const QUrl& url)

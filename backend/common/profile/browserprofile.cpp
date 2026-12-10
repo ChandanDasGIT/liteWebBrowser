@@ -16,9 +16,32 @@ std::string BrowserProfile::cleanUserAgent(std::string_view userAgent)
     return out.erase(start, end - start + 1);
 }
 
-std::string_view BrowserProfile::userAgentForHost(std::string_view host)
+namespace {
+
+bool isOrUnder(std::string_view host, std::string_view domain)
+{
+    if (host == domain) return true;
+    return host.size() > domain.size() && host.ends_with(domain) && host[host.size() - domain.size() - 1] == '.';
+}
+
+} // namespace
+
+std::string BrowserProfile::userAgentForHost(std::string_view host, std::string_view engineUserAgent)
 {
     if (host == "accounts.google.com")
         return "Mozilla/5.0 (X11; Linux x86_64; rv:149.0) Gecko/20100101 Firefox/149.0";
+    if (isOrUnder(host, "youtube.com") || isOrUnder(host, "googlevideo.com"))
+        return std::string(engineUserAgent);
     return {};
+}
+
+std::string BrowserProfile::sessionPath(std::string_view dataFolder, bool privateWindow)
+{
+    if (privateWindow) return {};
+    return std::string(dataFolder) + "/session.json";
+}
+
+std::string BrowserProfile::windowTitle(std::string_view pageTitle, bool privateWindow)
+{
+    return std::string(pageTitle) + (privateWindow ? " – LiteWeb (Private)" : " – LiteWeb");
 }

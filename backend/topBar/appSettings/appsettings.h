@@ -41,6 +41,8 @@ public:
         std::vector<std::string> shieldsDisabledHosts;
         std::vector<std::string> filterLists;     // enabled list ids (AdblockSettings::catalog)
         long long filtersUpdatedAt = 0;           // seconds since 1970
+        std::string scriptletsVersion;            // uBlock Origin release of the scriptlets in use
+        long long scriptletsCheckedAt = 0;        // last check for a newer release (seconds since 1970)
         long long blockedTotal = 0;
         // mpv
         std::string mpvProgram = "mpv";

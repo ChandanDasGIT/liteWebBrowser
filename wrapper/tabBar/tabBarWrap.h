@@ -25,6 +25,9 @@ class TabBarWrap : public QAbstractListModel {
     // The address of the active tab while it shows a page of the browser's own (settings,
     // bookmarks), else empty.
     Q_PROPERTY(QString activeInternalUrl READ activeInternalUrl NOTIFY activeInternalUrlChanged)
+    // A private window's tabs are not saved and its pages leave no history.
+    Q_PROPERTY(bool privateWindow READ privateWindow WRITE setPrivateWindow NOTIFY privateWindowChanged)
+    Q_PROPERTY(QString windowTitle READ windowTitle NOTIFY windowTitleChanged)
 
 public:
     enum Role {
@@ -61,6 +64,9 @@ public:
     QString activeTitle() const;
     bool canReopen() const noexcept { return m_tabBar.hasClosed(); }
     QString activeInternalUrl() const;
+    bool privateWindow() const noexcept { return m_privateWindow; }
+    void setPrivateWindow(bool on);
+    QString windowTitle() const;
 
     // The first tabs of the window: the last session if Settings keep it, else a new tab page.
     Q_INVOKABLE void startSession();
@@ -114,7 +120,11 @@ signals:
     void activeChanged();
     void activeTitleChanged();
     void activeInternalUrlChanged();
+    void privateWindowChanged();
+    void windowTitleChanged();
     void lastTabClosed();
+    // The private window of these tabs is closing: its pop-ups close too.
+    void windowGoing();
     void reloadRequested(int tabId);
 
 private:
@@ -131,4 +141,5 @@ private:
     QTimer m_saveTimer;
     QString m_sessionPath;
     bool m_started = false;
+    bool m_privateWindow = false;
 };

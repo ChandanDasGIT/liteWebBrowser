@@ -4,8 +4,8 @@ import QtQuick.Controls
 import QtQuick.Layouts
 
 // The saved passwords, shown in their own tab (browser://passwords). The passwords are encrypted with
-// a key from the system keyring; showing or copying one asks for the app lock password while the lock
-// is on.
+// a key from the system keyring; showing, copying or exporting them asks for the app lock password
+// while the lock is on.
 Rectangle {
     id: manager
     color: Theme.panelBg
@@ -14,7 +14,7 @@ Rectangle {
 
     // Passwords shown in the list, by login.
     property var shown: ({})
-    // What to do once the app lock password was right: ["show" | "copy" | "edit", login].
+    // What to do once the app lock password was right: ["show" | "copy" | "edit" | "export", login].
     property var pending: null
     // The login whose ⋯ menu is open.
     property int menuLogin: -1
@@ -29,6 +29,8 @@ Rectangle {
             logic.copyPassword(login)
         } else if (what === "edit") {
             editor.edit(login, logic.password(login))
+        } else if (what === "export") {
+            picker.openPicker(true)
         } else {
             const next = Object.assign({}, shown)
             if (next[login] !== undefined) delete next[login]
@@ -78,6 +80,8 @@ Rectangle {
                 onTextChanged: logic.search = text
                 Keys.onEscapePressed: text = ""
             }
+            Button { text: qsTr("Import…"); onClicked: picker.openPicker(false) }
+            Button { text: qsTr("Export…"); onClicked: manager.act("export", -1) }
         }
 
         RowLayout {
@@ -223,6 +227,17 @@ Rectangle {
     PasswordEditor {
         id: editor
         logic: logic
+    }
+
+    FilePicker {
+        id: picker
+        importTitle: qsTr("Import passwords")
+        exportTitle: qsTr("Export passwords")
+        importHint: qsTr("Pick a passwords .csv file exported from another browser or password manager "
+                         + "(Chrome, Brave, Edge, Firefox, Bitwarden).")
+        defaultName: "passwords.csv"
+        nameFilters: ["*.csv"]
+        onFileConfirmed: (path, save) => NotifierWrap.show(save ? logic.exportFile(path) : logic.importFile(path))
     }
 
     // The app lock password, before passwords are shown.

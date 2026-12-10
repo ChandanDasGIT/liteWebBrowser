@@ -8,7 +8,6 @@
 #include "common/url/urlutils.h"
 
 #include <QDate>
-#include <QDir>
 #include <QFileInfo>
 #include <functional>
 
@@ -143,24 +142,4 @@ QString BookmarkManagerWrap::exportFile(const QString& localPath)
         return tr("Could not write %1.").arg(QFileInfo(localPath).fileName());
     const QString what = bookmarkCount() == 1 ? tr("1 bookmark") : tr("%1 bookmarks").arg(bookmarkCount());
     return tr("Exported %1 to %2.").arg(what, QFileInfo(localPath).fileName());
-}
-
-QString BookmarkManagerWrap::localPath(const QUrl& url) const
-{
-    return url.isLocalFile() ? url.toLocalFile() : url.toString();
-}
-
-QUrl BookmarkManagerWrap::fileUrl(const QString& localPath) const
-{
-    return QUrl::fromLocalFile(localPath);
-}
-
-QString BookmarkManagerWrap::homeFolder() const
-{
-    return QDir::homePath();
-}
-
-bool BookmarkManagerWrap::fileExists(const QString& localPath) const
-{
-    return QFileInfo(localPath).isFile();
 }

@@ -40,6 +40,26 @@ std::string RequestFilter::cosmeticCss(std::string_view pageUrl) const
     return m_engine->cosmeticCss(pageUrl);
 }
 
+std::vector<RequestFilter::SiteScript> RequestFilter::scriptletScripts() const
+{
+    static constexpr std::string_view kHosts[] = {
+        "www.youtube.com", "m.youtube.com", "music.youtube.com", "www.youtube-nocookie.com",
+    };
+    std::vector<SiteScript> scripts;
+    if (m_engine == nullptr) return scripts;
+    for (std::string_view host : kHosts) {
+        const std::string pageUrl = "https://" + std::string(host) + "/";
+        if (!shieldsUpFor(pageUrl)) continue;
+        const std::string code = m_engine->scriptletScript(pageUrl);
+        if (code.empty()) continue;
+        // The scriptlets read scriptletGlobals, which uBlock Origin's own injector defines.
+        scripts.push_back({"scriptlets:" + std::string(host),
+                           "// ==UserScript==\n// @match https://" + std::string(host) + "/*\n// ==/UserScript==\n"
+                           "(function() {\nconst scriptletGlobals = {};\n" + code + "\n})();\n"});
+    }
+    return scripts;
+}
+
 std::string RequestFilter::genericCss(std::string_view pageUrl, std::string_view classes, std::string_view ids) const
 {
     if (m_engine == nullptr || !shieldsUpFor(pageUrl)) return {};

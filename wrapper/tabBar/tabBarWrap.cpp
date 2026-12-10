@@ -1,6 +1,7 @@
 #include "tabBarWrap.h"
 
 #include "appSettingsWrap.h"
+#include "common/profile/browserprofile.h"
 #include "common/session/sessionstore.h"
 #include "qtConvert.h"
 
@@ -9,12 +10,14 @@
 
 TabBarWrap::TabBarWrap(QObject* parent)
     : QAbstractListModel(parent)
-    , m_sessionPath(AppSettingsWrap::dataFolder() + "/session.json")
+    , m_sessionPath(qtconvert::toQString(BrowserProfile::sessionPath(qtconvert::toStd(AppSettingsWrap::dataFolder()), false)))
 {
     m_saveTimer.setSingleShot(true);
     m_saveTimer.setInterval(1500);
     connect(&m_saveTimer, &QTimer::timeout, this, &TabBarWrap::saveSession);
     connect(this, &TabBarWrap::activeChanged, this, &TabBarWrap::activeInternalUrlChanged);
+    connect(this, &TabBarWrap::activeTitleChanged, this, &TabBarWrap::windowTitleChanged);
+    connect(this, &TabBarWrap::privateWindowChanged, this, &TabBarWrap::windowTitleChanged);
     connect(QCoreApplication::instance(), &QCoreApplication::aboutToQuit, this, &TabBarWrap::saveSession);
 }
 
@@ -89,6 +92,18 @@ QString TabBarWrap::activeInternalUrl() const
 }
 
 // ---------------------------------------------------------------- session
+
+void TabBarWrap::setPrivateWindow(bool on)
+{
+    m_privateWindow = on;
+    m_sessionPath = qtconvert::toQString(BrowserProfile::sessionPath(qtconvert::toStd(AppSettingsWrap::dataFolder()), on));
+    emit privateWindowChanged();
+}
+
+QString TabBarWrap::windowTitle() const
+{
+    return qtconvert::toQString(BrowserProfile::windowTitle(qtconvert::toStd(activeTitle()), m_privateWindow));
+}
 
 void TabBarWrap::startSession()
 {

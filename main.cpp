@@ -4,7 +4,9 @@
 #include <QQuickStyle>
 #include <QStandardPaths>
 #include "common/persistence/oldfolders.h"
+#include "common/requestFilter/ublockscriptlets.h"
 #include "appSettingsWrap.h"
+#include <QWebEngineUrlScheme>
 #include <QtWebEngineQuick/qtwebenginequickglobal.h>
 
 namespace {
@@ -34,6 +36,12 @@ int main(int argc, char *argv[])
     }
     // Websites' light / dark preference: the web engine only takes it at start.
     AppSettingsWrap::applyWebsiteSchemeAtStart();
+    // The scheme the ad blocker's hidden page loads uBlock Origin's scriptlet files from. Schemes
+    // are only taken before the web engine starts.
+    QWebEngineUrlScheme ublockScheme(QByteArray(ublockscriptlets::kScheme.data(), qsizetype(ublockscriptlets::kScheme.size())));
+    ublockScheme.setSyntax(QWebEngineUrlScheme::Syntax::Host);
+    ublockScheme.setFlags(QWebEngineUrlScheme::SecureScheme | QWebEngineUrlScheme::CorsEnabled);
+    QWebEngineUrlScheme::registerScheme(ublockScheme);
     // Must run before the application object: the web engine shares the app's graphics context.
     QtWebEngineQuick::initialize();
 

@@ -12,6 +12,8 @@ AdblockSettingsWrap::AdblockSettingsWrap(QObject* parent)
 {
     connect(AppSettingsWrap::instance(), &AppSettingsWrap::filterListsChanged, this, &AdblockSettingsWrap::listsChanged);
     connect(RequestFilterWrap::instance(), &RequestFilterWrap::statusChanged, this, &AdblockSettingsWrap::statusChanged);
+    connect(RequestFilterWrap::instance(), &RequestFilterWrap::scriptletStatusChanged, this,
+            &AdblockSettingsWrap::scriptletStatusChanged);
 }
 
 QVariantList AdblockSettingsWrap::lists() const
@@ -41,6 +43,11 @@ bool AdblockSettingsWrap::busy() const
 QString AdblockSettingsWrap::status() const
 {
     return RequestFilterWrap::instance()->status();
+}
+
+QString AdblockSettingsWrap::scriptletStatus() const
+{
+    return RequestFilterWrap::instance()->scriptletStatus();
 }
 
 void AdblockSettingsWrap::setListEnabled(const QString& id, bool enabled)

@@ -13,7 +13,7 @@ Controls.ApplicationWindow {
     minimumHeight: 420
     // While the app lock asks for its password, the browser window stays closed and nothing loads.
     visible: !appLock.locked
-    title: tabModel.activeTitle + " – LiteWeb"
+    title: tabModel.windowTitle
     color: Theme.windowBg
 
     // The controls (menus, switches, fields) take their colours from the theme.
@@ -36,6 +36,10 @@ Controls.ApplicationWindow {
     palette.dark: Theme.windowBg
     palette.shadow: Theme.shadow
 
+    // A private window gets both from AppMenuWrap.openPrivateWindow: its own off-the-record profile.
+    property bool privateWindow: false
+    property WebEngineProfile webProfile: BrowserProfileWrap.profile
+
     readonly property bool verticalTabs: AppSettingsWrap.verticalTabs
     property bool pageFullScreen: false
     property int visibilityBeforeFullScreen: Window.Windowed
@@ -44,6 +48,7 @@ Controls.ApplicationWindow {
     // Closing the last tab leaves a new tab page; the window and Ctrl+Q quit.
     TabBarWrap {
         id: tabModel
+        privateWindow: window.privateWindow
         onLastTabClosed: window.openNewTab()
     }
 
@@ -58,6 +63,9 @@ Controls.ApplicationWindow {
         id: appLock
         onUnlocked: tabModel.startSession()
     }
+
+    // A private window closing (AppMenuWrap.openPrivateWindow calls it): its pop-ups go with it.
+    function announceClosing() { tabModel.windowGoing() }
 
     function openNewTab() {
         tabModel.newTab()
@@ -140,6 +148,7 @@ Controls.ApplicationWindow {
                     delegate: BrowserView {
                         anchors.fill: parent
                         tabs: tabModel
+                        webProfile: window.webProfile
                         onFullScreenToggled: (on) => window.setPageFullScreen(on)
                     }
                 }
@@ -171,6 +180,7 @@ Controls.ApplicationWindow {
     // ---- keyboard shortcuts ----
     Shortcut { sequences: [StandardKey.AddTab]; onActivated: window.openNewTab() }
     Shortcut { sequence: "Ctrl+Shift+T"; onActivated: tabModel.reopenClosedTab() }
+    Shortcut { sequence: "Ctrl+Shift+N"; onActivated: zoom.openPrivateWindow() }
     Shortcut { sequences: [StandardKey.Close]; onActivated: tabModel.closeActiveTab() }
     Shortcut { sequences: [StandardKey.NextChild, "Ctrl+PgDown"]; onActivated: tabModel.activateNext() }
     Shortcut { sequences: [StandardKey.PreviousChild, "Ctrl+PgUp"]; onActivated: tabModel.activatePrevious() }

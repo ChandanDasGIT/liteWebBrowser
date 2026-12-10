@@ -2,11 +2,14 @@
 
 #include "appSettingsWrap.h"
 #include "common/appLock/applock.h"
+#include "common/persistence/textfile.h"
 #include "notifierWrap.h"
+#include "passwordManager/passwordcsv.h"
 #include "passwordVaultWrap.h"
 #include "qtConvert.h"
 
 #include <QClipboard>
+#include <QFileInfo>
 #include <QGuiApplication>
 #include <QPointer>
 #include <QUrl>
@@ -128,6 +131,27 @@ void PasswordManagerWrap::remove(int login)
 void PasswordManagerWrap::removeNever(const QString& site)
 {
     PasswordVaultWrap::instance()->change([&](PasswordVault& v) { return v.removeNever(qtconvert::toStd(site)); });
+}
+
+QString PasswordManagerWrap::importFile(const QString& localPath)
+{
+    const auto text = textfile::read(localPath.toStdString());
+    auto* store = PasswordVaultWrap::instance();
+    const bool haveKey = store->unlock();
+    const passwordcsv::Result result = store->change([&](PasswordVault& v) {
+        return passwordcsv::import(v, text, qtconvert::toStd(QFileInfo(localPath).fileName()), haveKey,
+                                   PasswordVaultWrap::now());
+    });
+    return qtconvert::toQString(result.message);
+}
+
+QString PasswordManagerWrap::exportFile(const QString& localPath)
+{
+    auto* store = PasswordVaultWrap::instance();
+    const bool haveKey = store->unlock();
+    return qtconvert::toQString(passwordcsv::exportTo(store->vault(), localPath.toStdString(),
+                                                      qtconvert::toStd(QFileInfo(localPath).fileName()),
+                                                      haveKey, !needsLockPassword()));
 }
 
 void PasswordManagerWrap::checkLockPassword(const QString& password)

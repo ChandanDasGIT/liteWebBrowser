@@ -13,7 +13,7 @@
 
 AppLockWrap::AppLockWrap(QObject* parent)
     : QObject(parent)
-    , m_locked(AppSettingsWrap::instance()->appLockOn())
+    , m_locked(applock::startsLocked(AppSettingsWrap::instance()->appLockOn()))
 {
 }
 
@@ -42,6 +42,7 @@ void AppLockWrap::unlock(const QString& password)
             self->m_busy = false;
             emit self->busyChanged();
             if (!right) return self->setError(tr("Wrong password."));
+            applock::markUnlocked();
             self->m_locked = false;
             emit self->lockedChanged();
             emit self->unlocked();
@@ -61,6 +62,7 @@ void AppLockWrap::resetBrowser()
     PasswordVaultWrap::forgetKey();
     AppSettingsWrap::instance()->resetToDefaults();
     setError({});
+    applock::markUnlocked();
     m_locked = false;
     emit lockedChanged();
     emit unlocked();

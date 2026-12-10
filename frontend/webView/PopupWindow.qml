@@ -6,6 +6,8 @@ import QtWebEngine
 Window {
     id: popup
     property TabBarWrap tabs: null
+    // The opening page's profile: a private window's pop-ups stay private.
+    required property WebEngineProfile webProfile
     readonly property alias view: popupView
 
     // Uses the size the page asked for, if any.
@@ -24,10 +26,16 @@ Window {
 
     onClosing: destroy()
 
+    // A private window's pop-up closes with it, as its off-the-record profile goes.
+    Connections {
+        target: popup.tabs
+        function onWindowGoing() { popup.close() }
+    }
+
     WebEngineView {
         id: popupView
         anchors.fill: parent
-        profile: BrowserProfileWrap.profile
+        profile: popup.webProfile
         onWindowCloseRequested: popup.close()
         // Links the pop-up opens go to tabs of the main window.
         onNewWindowRequested: (request) => {
