@@ -187,6 +187,8 @@ name from the interface down to the logic:
 - `wrapper/`: Qt classes that connect the interface to the logic
 - `backend/`: the logic, in plain C++20 without Qt
 - `dependencies/adblockRust/`: a small C interface over brave/adblock-rust, built with cargo
+- `dependencies/ublockScriptlets/`: uBlock Origin's scriptlet sources (GPL-3.0), built into the
+  program; newer releases are downloaded by the app
 - `resources/`: files built into the program
 
 For example, `frontend/topBar/UrlBar.qml` → `wrapper/topBar/urlBarWrap.h` →
